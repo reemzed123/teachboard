@@ -22,6 +22,7 @@ import { importPdf, openBoardFile } from '../features/lessons/fileActions';
 import { t } from '../i18n';
 import type { MessageKey } from '../i18n/he';
 import { APP_VERSION } from '../platform/desktop';
+import { VersionButton } from './ReleaseNotesDialog';
 
 /** פרטי היוצר (מוצגים בתחתית מסך הפתיחה) */
 export const CREATOR = { email: 'reemzedek@gmail.com' } as const;
@@ -284,7 +285,7 @@ export function StartScreen() {
             >
               <Copy size={15} />
             </button>
-            <span className="tb-start-version">{t('app.version', { v: APP_VERSION })}</span>
+            <VersionButton version={APP_VERSION} className="tb-start-version" />
           </div>
         </footer>
       </div>

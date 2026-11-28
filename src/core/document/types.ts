@@ -298,6 +298,8 @@ export interface PageBackground {
 export interface Page {
   id: PageId;
   layout: PageLayout;
+  /** שם לעמוד (לא חובה) – מוצג ליד המספר בסרגל העמודים */
+  name?: string;
   /** גודל עמוד המחברת ביחידות לוח (משמש גם לייצוא PDF) */
   size: { width: number; height: number };
   background: PageBackground;
@@ -328,7 +330,10 @@ export const DEFAULT_BACKGROUND: PageBackground = {
   spacing: 32,
 };
 
-export type PageProps = Pick<Page, 'layout' | 'size' | 'background' | 'layers'>;
+export type PageProps = Pick<Page, 'layout' | 'size' | 'background' | 'layers' | 'name'>;
+
+/** אורך מרבי לשם עמוד */
+export const MAX_PAGE_NAME = 40;
 
 export interface BoardDocument {
   version: typeof DOCUMENT_VERSION;

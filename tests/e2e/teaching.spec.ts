@@ -126,16 +126,21 @@ test('PDF category has its own working panel', async ({ page }) => {
 test('layers: write in an "answers" layer, hide it (not drawn, not exported), show it again', async ({
   page,
 }) => {
+  const templates = async () => {
+    if (!(await page.getByTestId('layers').isVisible()))
+      await page.getByRole('button', { name: 'תבניות ורקעים' }).click();
+  };
+  await templates();
   const layers = page.getByTestId('layers');
   await layers.getByRole('button', { name: 'שכבה חדשה' }).click();
   await stroke(page, 200);
-  await teachingPanel(page);
+  await templates();
   // שכבה ראשית
   await layers.getByRole('radio', { name: 'כתיבה בשכבה: שכבה ראשית' }).check();
   await stroke(page, 400);
   const drawn = () => page.evaluate(() => (window as any).__tb.runtime.engine.objectCount);
   await expect.poll(drawn).toBe(2);
-  await teachingPanel(page);
+  await templates();
   await layers.getByRole('button', { name: 'הסתרת השכבה שכבה 2' }).click();
   await expect.poll(drawn).toBe(1);
   expect(await count(page)).toBe('2'); // התוכן לא נמחק

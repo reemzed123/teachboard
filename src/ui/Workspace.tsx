@@ -12,6 +12,7 @@ import { SelectionToolbar } from './SelectionToolbar';
 import { GeoCircleBar } from './GeoCircleBar';
 import { GeoLabelEditor } from './GeoLabelEditor';
 import { QuickRadialMenu } from './QuickRadialMenu';
+import { QuickPenBar } from './QuickPenBar';
 import { InstrumentsOverlay } from './InstrumentsOverlay';
 import { TextEditor } from './TextEditor';
 import { ZoomControls } from './ZoomControls';
@@ -129,6 +130,7 @@ export function Workspace() {
         <GeoCircleBar />
         <GeoLabelEditor />
         <QuickRadialMenu />
+        <QuickPenBar />
       </ErrorBoundary>
       <ErrorBoundary fallback={() => null}>
         <PageStrip />

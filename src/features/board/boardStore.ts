@@ -14,6 +14,7 @@ import {
   type PageProps,
   type PageBackground,
   type PageLayer,
+  MAX_PAGE_NAME,
 } from '../../core/document/types';
 import { effectiveLayer, MAX_LAYERS, visibleObjects, withLayer } from '../../core/document/layers';
 import type { SettingsStorage } from '../../platform/types';
@@ -80,6 +81,8 @@ export interface BoardState extends DocState {
   duplicatePage(pageId: string): void;
   deletePage(pageId: string): void;
   movePage(pageId: string, index: number): void;
+  /** שינוי שם עמוד (ריק = בלי שם) */
+  renamePage(pageId: string, name: string): void;
   setPageProps(props: Partial<PageProps>): void;
   /** עריכת טקסט פעילה: אובייקט קיים (id) או חדש במיקום (x, y) */
   textEdit: { id: string | null; x: number; y: number } | null;
@@ -550,6 +553,15 @@ export function createBoardStore(prefsStorage: SettingsStorage) {
         const from = s.doc.pages.findIndex((p) => p.id === pageId);
         if (from < 0 || from === index || index < 0 || index >= s.doc.pages.length) return;
         s.commit('movePage', [{ type: 'movePage', pageId, index }]);
+      },
+      renamePage(pageId, name) {
+        const s = get();
+        const page = s.doc.pages.find((p) => p.id === pageId);
+        const clean = name.trim().slice(0, MAX_PAGE_NAME);
+        if (!page || (page.name ?? '') === clean) return;
+        s.commit('renamePage', [
+          { type: 'setPageProps', pageId, props: { name: clean || undefined } },
+        ]);
       },
       setPageProps(props) {
         const s = get();

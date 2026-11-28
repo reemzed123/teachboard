@@ -5,6 +5,7 @@ import { useBoard, useRuntime } from '../app/StoreContext';
 import { currentPage } from '../features/board/boardStore';
 import { t } from '../i18n';
 import { BackgroundImagePicker } from './BackgroundImagePicker';
+import { LayersSection } from './LayersSection';
 import { SidePanel } from './SidePanel';
 
 const PAGE_COLORS = ['#ffffff', '#fdf8e7', '#eef2f6', '#24413a', '#1c1f24'] as const;
@@ -165,6 +166,7 @@ export function TemplatesPanel() {
       </fieldset>
 
       <BackgroundImagePicker />
+      <LayersSection />
     </SidePanel>
   );
 }

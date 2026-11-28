@@ -4,6 +4,7 @@ import { pwa, promptInstall, requestPersistence } from '../platform/web/pwa';
 import { t } from '../i18n';
 import { useRuntime } from '../app/StoreContext';
 import { APP_VERSION, isDesktopApp } from '../platform/desktop';
+import { VersionButton } from './ReleaseNotesDialog';
 
 /** גודל קריא: מגה-בייט, או ג'יגה-בייט כשגדול */
 export function formatSize(bytes: number): string {
@@ -36,7 +37,7 @@ export function AppInstallSection() {
       )}
 
       <p className="tb-help" data-testid="app-version">
-        {t('app.version', { v: APP_VERSION })}
+        <VersionButton version={APP_VERSION} />
       </p>
       <p className="tb-help" data-testid="storage-status">
         {usage !== null

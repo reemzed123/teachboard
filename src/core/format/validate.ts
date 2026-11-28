@@ -27,6 +27,7 @@ import {
   type GraphParam,
   type NumberLineObject,
   type FractionBarsObject,
+  MAX_PAGE_NAME,
 } from '../document/types';
 
 // בדיקת תקינות של מסמך שנקרא מאחסון או מקובץ.
@@ -587,8 +588,10 @@ export function validateDocument(raw: unknown, report?: ValidationReport): Board
     const layerIds = new Set(layers.map((l) => l.id));
     // אובייקט בשכבה שלא קיימת – עובר לשכבה הראשית
     for (const o of objects) if (o.layer && !layerIds.has(o.layer)) delete o.layer;
+    const name = typeof p.name === 'string' ? p.name.trim().slice(0, MAX_PAGE_NAME) : '';
     return {
       ...(layers.length ? { layers } : {}),
+      ...(name ? { name } : {}),
       id: cleanId(p.id, usedIds, 'p'),
       layout: p.layout === 'infinite' ? 'infinite' : 'bounded',
       size: {

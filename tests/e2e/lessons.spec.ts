@@ -60,7 +60,8 @@ test('pages: add, draw, switch, delete with confirmation, undo', async ({ page }
   await page.keyboard.press('PageDown');
   await expect.poll(() => count(page)).toBe('2');
 
-  await page.locator('[data-action="page.delete"]').click();
+  await page.getByRole('tab', { name: 'עמוד 2' }).click({ button: 'right' });
+  await page.getByRole('menu').getByRole('menuitem', { name: 'מחיקת העמוד' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'מחיקת העמוד' }).click();
   await expect(page.getByRole('tab')).toHaveCount(1);
   await page.keyboard.press('Control+z');

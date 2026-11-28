@@ -24,6 +24,18 @@ describe('validateDocument', () => {
     expect((out.pages[0]!.objects[0] as { style: { color: string } }).style.color).toBe('#aabbcc');
   });
 
+  it('keeps a trimmed page name (max 40) and drops empty or non-text names', () => {
+    const d = docWith([]) as unknown as { pages: Record<string, unknown>[] };
+    d.pages.push({ ...d.pages[0]!, id: 'p2' }, { ...d.pages[0]!, id: 'p3' });
+    d.pages[0]!.name = '  פתיחה  ';
+    d.pages[1]!.name = 'א'.repeat(60);
+    d.pages[2]!.name = 42;
+    const out = validateDocument(d);
+    expect(out.pages[0]!.name).toBe('פתיחה');
+    expect(out.pages[1]!.name).toHaveLength(40);
+    expect('name' in out.pages[2]!).toBe(false);
+  });
+
   it('rejects things that are not documents', () => {
     for (const raw of [null, 5, 'x', [], {}, { pages: 'x' }, { version: 1, pages: [] }]) {
       expect(() => validateDocument(raw)).toThrow(FormatError);

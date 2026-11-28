@@ -89,11 +89,16 @@ export function InstrumentsOverlay() {
   );
 }
 
+/** גודל לחצני הסיבוב והסגירה (ביחידות לוח), והמרחק ביניהם */
+const ROTATE_R = 16;
+const CLOSE_R = 13;
+const CLOSE_GAP = 38;
+
 /** מיקום הידית לסיבוב ומרכז הסיבוב לכל כלי (מקומי) */
 const HANDLE: Record<Kind, { x: number; y: number }> = {
-  ruler: { x: RULER.length / 2 + 22, y: 0 },
-  protractor: { x: 0, y: -PROTRACTOR_R - 24 },
-  setSquare: { x: 0, y: 26 },
+  ruler: { x: RULER.length / 2 + 30, y: 0 },
+  protractor: { x: 0, y: -PROTRACTOR_R - 32 },
+  setSquare: { x: 0, y: 34 },
 };
 
 function PlacedTool({
@@ -144,16 +149,16 @@ function PlacedTool({
         className="tb-ins-handle"
         cx={h.x}
         cy={h.y}
-        r={11}
+        r={ROTATE_R}
         data-instrument-rotate={kind}
         onPointerDown={onRotateStart}
       />
       <path
         className="tb-ins-handle-icon"
-        d={`M${h.x - 5} ${h.y - 1} A5 5 0 1 1 ${h.x + 1} ${h.y + 5}`}
+        d={`M${h.x - 7} ${h.y - 1.5} A7 7 0 1 1 ${h.x + 1.5} ${h.y + 7}`}
         pointerEvents="none"
       />
-      <CloseButton kind={kind} x={h.x} y={h.y + (kind === 'ruler' ? 26 : -26)} />
+      <CloseButton kind={kind} x={h.x} y={h.y + (kind === 'ruler' ? 1 : -1) * CLOSE_GAP} />
     </g>
   );
 }
@@ -173,10 +178,8 @@ function CloseButton({ kind, x, y }: { kind: keyof Instruments; x: number; y: nu
       }}
       data-instrument-close={kind}
     >
-      <circle cx={x} cy={y} r={9} />
-      <path
-        d={`M${x - 3.5} ${y - 3.5}L${x + 3.5} ${y + 3.5}M${x + 3.5} ${y - 3.5}L${x - 3.5} ${y + 3.5}`}
-      />
+      <circle cx={x} cy={y} r={CLOSE_R} />
+      <path d={`M${x - 5} ${y - 5}L${x + 5} ${y + 5}M${x + 5} ${y - 5}L${x - 5} ${y + 5}`} />
     </g>
   );
 }
@@ -375,7 +378,7 @@ function Compass({ c }: { c: CompassState }) {
       <circle
         cx={kx}
         cy={ky}
-        r={12}
+        r={ROTATE_R}
         className="tb-ins-handle"
         onPointerDown={onKnob}
         data-compass="knob"
@@ -388,7 +391,7 @@ function Compass({ c }: { c: CompassState }) {
       >
         {`r = ${(c.r / UNITS_PER_CM).toFixed(1)}`}
       </text>
-      <CloseButton kind="compass" x={c.cx} y={c.cy + 26} />
+      <CloseButton kind="compass" x={c.cx} y={c.cy + CLOSE_GAP} />
     </g>
   );
 }
