@@ -129,3 +129,27 @@ test('pages: drag a page to change the order', async ({ page }) => {
   await page.getByRole('tab', { name: 'עמוד 1' }).click();
   expect((await state(page)).pageId).toBe(ids[1]);
 });
+
+test('when the browser blocks storage the app still works, with a clear warning', async ({
+  browser,
+}) => {
+  const ctx = await browser.newContext();
+  const page = await ctx.newPage();
+  await page.addInitScript(() => {
+    const deny = () => {
+      throw new DOMException('denied', 'SecurityError');
+    };
+    Object.defineProperty(window, 'indexedDB', { get: deny, configurable: true });
+    Object.defineProperty(window, 'localStorage', { get: deny, configurable: true });
+  });
+  await page.goto('/?debug=1&start=1');
+  await expect(page.getByTestId('notice')).toContainText('חוסמים שמירה');
+  await page
+    .getByRole('button', { name: /משבצות/ })
+    .first()
+    .click();
+  await expect(page.getByTestId('save-status')).toHaveAttribute('data-memory-only', 'true');
+  await draw(page);
+  await expect(page.getByTestId('board')).toHaveAttribute('data-object-count', '1');
+  await ctx.close();
+});

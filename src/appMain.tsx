@@ -10,6 +10,7 @@ import { prepareMath, thumbnailDataUrl } from './features/export/renderPage';
 import { AssetCache } from './features/lessons/assetCache';
 import { createLessonController } from './features/lessons/lessonController';
 import { createWebLessonRepository } from './platform/web/lessonRepository';
+import { canUseIndexedDB, createMemoryLessonRepository } from './platform/memory/lessonRepository';
 import { t } from './i18n';
 import { applyTheme } from './app/theme';
 import { setLocale } from './i18n';
@@ -26,10 +27,12 @@ import { installPageZoomGuard } from './app/pageZoomGuard';
 import './styles/global.css';
 
 /** מפעיל את התוכנה הראשית (לא במסך המקרן) */
-export function startApp(): void {
+export async function startApp(): Promise<void> {
   setLocale('he');
 
-  const repo = createWebLessonRepository();
+  // אם הדפדפן חוסם אחסון מקומי – עובדים בזיכרון בלבד, עם אזהרה (ולא מסך ריק)
+  const persistent = await canUseIndexedDB();
+  const repo = persistent ? createWebLessonRepository() : createMemoryLessonRepository();
   const assets = new AssetCache(repo);
   // תמונות על הלוח נטענות מהמטמון של השיעור (גם בציור וגם בייצוא)
   setObjectImageSource(assets);
@@ -54,6 +57,7 @@ export function startApp(): void {
     assets,
     teaching: createTeachingStore(),
     engine: null,
+    persistent,
   };
 
   // מבקשים מהדפדפן לא למחוק את הנתונים המקומיים כשהדיסק מתמלא; מצב התקנה ואינטרנט.
@@ -73,6 +77,8 @@ export function startApp(): void {
     )
       runtime.app.getState().setStartScreen(true);
   }
+
+  if (!persistent) runtime.app.getState().notify('error', t('save.memoryOnly.help'));
 
   // פתיחת השיעור האחרון (או יצירת שיעור ראשון).
   void lessons.getState().init();

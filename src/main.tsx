@@ -4,5 +4,5 @@ import { startApp } from './appMain';
 if (new URLSearchParams(location.search).get('view') === 'projector') {
   void import('./projectorMain');
 } else {
-  startApp();
+  void startApp();
 }

@@ -1673,6 +1673,31 @@ input:focus-visible {
     display: none;
   }
 
+  /* בטלפון אין מקום לשם השיעור בסרגל (הוא מופיע בחלונית השיעורים); נשאר סמל מצב השמירה */
+  .tb-lesson-title {
+    display: none;
+  }
+
+  /* הגישה המהירה נגללת לרוחב, כדי שכפתור ההגדרות לא ייצא מהמסך */
+  .tb-topbar {
+    gap: 6px;
+    padding-inline: 8px;
+  }
+
+  .tb-quick {
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .tb-quick > * {
+    flex: none;
+  }
+
+  .tb-topbar-end {
+    flex: none;
+  }
+
   .tb-panel {
     position: absolute;
     inset-block: 0;

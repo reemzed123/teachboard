@@ -18,8 +18,10 @@ export function LessonHeader() {
     setDraft(null);
   };
 
-  const label =
-    status === 'error'
+  const memoryOnly = rt.persistent === false;
+  const label = memoryOnly
+    ? t('save.memoryOnly')
+    : status === 'error'
       ? t('save.error')
       : status === 'saving'
         ? t('save.saving')
@@ -28,7 +30,8 @@ export function LessonHeader() {
           : status === 'loading'
             ? t('save.loading')
             : t('save.saved');
-  const Icon = status === 'error' ? AlertTriangle : status === 'saved' ? Check : Loader2;
+  const Icon =
+    memoryOnly || status === 'error' ? AlertTriangle : status === 'saved' ? Check : Loader2;
 
   return (
     <div className="tb-lesson">
@@ -49,12 +52,19 @@ export function LessonHeader() {
         }}
       />
       <span
-        className={`tb-save tb-save-${status}`}
+        className={`tb-save tb-save-${memoryOnly ? 'error' : status}`}
         role="status"
-        title={status === 'error' && error ? `${label}\n${error}` : label}
+        title={
+          memoryOnly
+            ? t('save.memoryOnly.help')
+            : status === 'error' && error
+              ? `${label}\n${error}`
+              : label
+        }
         aria-label={label}
         data-testid="save-status"
         data-status={status}
+        data-memory-only={memoryOnly || undefined}
       >
         <Icon size={16} aria-hidden="true" />
         <span className="tb-save-text">{label}</span>

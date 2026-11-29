@@ -17,6 +17,8 @@ export interface AppRuntime {
   teaching: TeachingStore;
   /** המנוע קיים רק כשהלוח מוצג */
   engine: BoardEngine | null;
+  /** false = הדפדפן חוסם אחסון: עובדים בזיכרון בלבד (לא נשמר אחרי סגירה) */
+  persistent?: boolean;
 }
 
 /** מחבר/מנתק את מנוע הלוח מהפעולות (נקרא כשהלוח מוצג או מוסר). */

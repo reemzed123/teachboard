@@ -111,6 +111,8 @@ test('images are saved with the lesson and exported to PDF as the original pictu
   await expect.poll(async () => (await images(page)).length).toBe(1);
   await expect(page.getByTestId('save-status')).toHaveAttribute('data-status', 'saved');
   await page.reload();
+  // אחרי טעינה מחדש: מחכים שהתוכנה תעלה (בדיקת האחסון לוקחת רגע)
+  await expect(page.getByTestId('save-status')).toHaveAttribute('data-status', 'saved');
   await expect.poll(async () => (await images(page)).length).toBe(1);
 
   await page.getByRole('button', { name: 'ניהול שיעורים וקבצים' }).click();
